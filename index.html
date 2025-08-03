@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सावन की शुभकामनाएँ</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-image: url('shri.jpg'); /* कृपया सुनिश्चित करें कि 'background.jpg' नाम की फ़ाइल मौजूद है */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #4E342E;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- म्यूजिक बटन के लिए अपडेट किया गया CSS --- */
+        #music-toggle-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+         /*   background-color: rgba(255, 255, 255, 0.2); */
+            background: transparent;
+            border: 2px solid #FFD700;
+            color: #fff;
+            font-size: 1em; /* थोड़ा एडजस्ट किया गया */
+            padding: 5px 15px; /* सिलेंडर के लिए पैडिंग */
+            border-radius: 50px; /* सिलेंडर आकार के लिए बॉर्डर-रेडियस */
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px); /* Safari के लिए सपोर्ट */
+            transition: transform 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        #music-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+
+        #music-toggle-btn span {
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        #music-toggle-btn svg {
+            width: 20px; /* आइकॉन का आकार एडजस्ट किया */
+            height: 20px;
+            fill: #fff; /* आइकॉन का रंग सफ़ेद */
+        }
+        
+        #pause-icon {
+            display: none; /* शुरुआत में पॉज आइकॉन छिपा रहेगा */
+        }
+        /* --- म्यूजिक बटन CSS का अंत --- */
+
+
+        #flower-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 90%;
+         /*   background-color: rgba(255, 255, 255, 0.9); */
+            padding: 2px 25px 50px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+          /*  border: 2px solid #FF9800; */
+            z-index: 1;
+        }
+
+        h1 {
+            color: #FFC107;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        video {
+            max-width: 90%;
+            height: auto;
+            border-radius: 5%;
+            border: 4px solid #FFC107;
+           /* margin-bottom: 15px; */
+        }
+
+        .tagline {
+            font-size: 1.9em;
+            color: white;
+            font-weight: bold;
+           /* margin-top: 0;*/
+           
+        }
+
+        .main-wish {
+            font-size: 1.2em;
+            line-height: 1.3;
+            font-weight: 700;
+            color: yellow;
+           margin-top: -25px;
+        }
+
+        .form-container {
+            margin-top: 0px;
+            padding-top: 0px;
+          /*  border-top: 1px dashed #FF9800; */
+            font-weight: 700;
+            font-size: 1.1em;
+           color: white;
+        }
+
+        #sender-info {
+            display: none;
+            background-color: #E0F2F1;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            color: #004D40;
+            font-weight: 700;
+        }
+
+        #nameInput, #forwardNameInput {
+            width: 80%;
+            padding: 12px;
+            border: 1px solid #FFD700;
+            border-radius: 30px;
+            font-size: 1em;
+            font-family: 'Tiro Devanagari Hindi', serif;
+            text-align: center;
+            margin-bottom: 15px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+
+        button, .whatsapp-button {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+        
+        button {
+            background: linear-gradient(to bottom, #ffb74d, #f57c00);
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            background: linear-gradient(to bottom, #ffc166, #ff9800);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .whatsapp-button {
+            background-color: #25D366;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .whatsapp-button:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+        }
+        
+        #link-display {
+            display: none;
+            margin-top: 20px;
+        }
+
+        #generatedLink {
+            background-color: #f1f1f1;
+            cursor: copy;
+            width: 80%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+            text-align: center;
+        }
+        
+        .whatsapp-button svg {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            fill: white;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- संगीत के लिए audio टैग -->
+    <audio id="background-music" src="song.mp3" loop></audio> <!-- कृपया सुनिश्चित करें कि 'song.mp3' नाम की फ़ाइल मौजूद है -->
+
+    <!-- टॉप-राइट कोने में म्यूजिक प्ले/पॉज़ बटन (नया डिज़ाइन) -->
+    <button id="music-toggle-btn" aria-label="Play or Pause Music">
+      <!--  <span>संगीत</span> -->
+        <!-- Play Icon -->
+        <svg id="play-icon" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"></path>
+        </svg>
+        <!-- Pause Icon -->
+        <svg id="pause-icon" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+        </svg>
+    </button>
+
+    <canvas id="flower-canvas"></canvas>
+
+    <div class="container">
+        <h1>गणेश चतुर्थी</h1>
+       <!--- <img src="ganeshjis.gif" alt="ॐ नमः शिवाय"> <!-- कृपया सुनिश्चित करें कि 'ganeshji.gif' नाम की फ़ाइल मौजूद है -->
+        <video src="ganeshji.mp4" autoplay loop muted playsinline alt="देशभक्ति वीडियो"></video>
+        <p class="tagline">ॐ श्री गणेशाय नमः</p>
+        <p class="main-wish">आपको और आपके परिवार को गणेश चतुर्थी की हार्दिक शुभकामनाएँ!</p>
+        
+        <div class="form-container">
+            <p id="sender-info"></p>
+            <p>अपना शुभ नाम:</p>
+            <input type="text" id="nameInput" placeholder="अपना नाम यहाँ लिखें">
+            <br>
+            <button id="generateBtn">शुभकामना भेजें</button>
+        </div>
+        
+        <div id="link-display">
+            <p>सीधे WhatsApp पर भेजें या लिंक कॉपी करें:</p>
+            <input type="text" id="generatedLink" readonly onclick="this.select(); document.execCommand('copy'); alert('लिंक कॉपी हो गया!');">
+            <br>
+            <a id="whatsappShareBtn" href="#" target="_blank" class="whatsapp-button">
+                <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.31 20.62C8.75 21.41 10.36 21.85 12.04 21.85C17.5 21.85 21.95 17.4 21.95 11.94C21.95 6.48 17.5 2 12.04 2M12.04 3.67C16.56 3.67 20.28 7.39 20.28 11.93C20.28 16.47 16.56 20.18 12.04 20.18C10.56 20.18 9.14 19.78 7.9 19.05L7.53 18.83L4.32 19.75L5.26 16.63L5.03 16.26C4.24 15 3.8 13.47 3.8 11.92C3.8 7.38 7.52 3.67 12.04 3.67M9.17 7.45C8.92 7.45 8.68 7.5 8.47 7.94C8.26 8.38 7.61 9.03 7.61 10.24C7.61 11.45 8.5 12.61 8.66 12.79C8.82 12.97 10.27 15.25 12.51 16.14C14.38 16.87 14.75 16.72 15.11 16.68C15.63 16.6 16.65 16.03 16.86 15.43C17.07 14.83 17.07 14.33 16.99 14.23C16.91 14.13 16.75 14.07 16.5 13.92C16.25 13.77 15.09 13.21 14.88 13.13C14.67 13.05 14.52 13.01 14.36 13.26C14.2 13.51 13.76 14.03 13.62 14.18C13.48 14.34 13.34 14.36 13.09 14.21C12.84 14.06 12.02 13.79 11.04 12.9C10.23 12.16 9.68 11.25 9.53 11C9.38 10.75 9.54 10.61 9.66 10.5C9.77 10.38 9.91 10.2 10.03 10.06C10.15 9.92 10.2 9.82 10.3 9.67C10.4 9.52 10.34 9.38 10.28 9.28C10.22 9.18 9.77 8.03 9.58 7.6C9.39 7.17 9.2 7.21 9.17 7.21Z"></path></svg>
+                <span>WhatsApp पर शेयर करें</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- म्यूजिक चलाने का नया लॉजिक ---
+            const backgroundMusic = document.getElementById('background-music');
+            const musicToggleButton = document.getElementById('music-toggle-btn');
+            const playIcon = document.getElementById('play-icon');
+            const pauseIcon = document.getElementById('pause-icon');
+
+            musicToggleButton.addEventListener('click', () => {
+                // जांचें कि संगीत रुका हुआ है या चल रहा है
+                if (backgroundMusic.paused) {
+                    backgroundMusic.play().catch(error => {
+                        console.log("संगीत चलाने में त्रुटि:", error);
+                    });
+                    playIcon.style.display = 'none';
+                    pauseIcon.style.display = 'block';
+                } else {
+                    backgroundMusic.pause();
+                    playIcon.style.display = 'block';
+                    pauseIcon.style.display = 'none';
+                }
+            });
+
+            // --- फूल एनीमेशन का कोड ---
+            const canvas = document.getElementById('flower-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            let flowers = [];
+            const numberOfFlowers = 50;
+            const flowerEmojis = ['🌸', '🌼', '🌺', '🏵️', '🌻', '🌿'];
+            function createFlowers() {
+                for (let i = 0; i < numberOfFlowers; i++) {
+                    flowers.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        size: Math.random() * 15 + 15,
+                        speed: Math.random() * 2 + 1,
+                        emoji: flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)]
+                    });
+                }
+            }
+            function drawFlowers() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                flowers.forEach(flower => {
+                    ctx.font = `${flower.size}px serif`;
+                    ctx.fillText(flower.emoji, flower.x, flower.y);
+                });
+            }
+            function updateFlowers() {
+                flowers.forEach(flower => {
+                    flower.y += flower.speed;
+                    if (flower.y > canvas.height + flower.size) {
+                        flower.y = -flower.size;
+                        flower.x = Math.random() * canvas.width;
+                    }
+                });
+            }
+            function animate() {
+                drawFlowers();
+                updateFlowers();
+                requestAnimationFrame(animate);
+            }
+            createFlowers();
+            animate();
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                flowers = [];
+                createFlowers();
+            });
+            
+            // --- शुभकामना भेजने वाला लॉजिक ---
+            const senderInfo = document.getElementById('sender-info');
+            const nameInput = document.getElementById('nameInput');
+            const generateBtn = document.getElementById('generateBtn');
+            const linkDisplay = document.getElementById('link-display');
+            const generatedLinkInput = document.getElementById('generatedLink');
+            const whatsappShareBtn = document.getElementById('whatsappShareBtn');
+            const formContainer = document.querySelector('.form-container');
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('from');
+
+            function showShareOptions(name, link) {
+                const whatsappMessage = `${name} ने आपको सावन सोमवार की विशेष शुभकामनाएँ भेजी हैं! 🙏🔱\n\nदेखने के लिए लिंक पर क्लिक करें:\n${link}`;
+                const whatsappURL = `https://wa.me/?text=${encodeURIComponent(whatsappMessage)}`;
+                
+                whatsappShareBtn.href = whatsappURL;
+                generatedLinkInput.value = link;
+                linkDisplay.style.display = 'block';
+            }
+
+            if (senderName) {
+                const decodedName = decodeURIComponent(senderName.replace(/\+/g, ' '));
+                nameInput.style.display = 'none';
+                generateBtn.style.display = 'none';
+                formContainer.querySelector('p:nth-of-type(2)').style.display = 'none';
+
+                senderInfo.innerHTML = `आपको <strong>${decodedName}</strong> की ओर से!`;
+                senderInfo.style.display = 'block';
+
+                formContainer.insertAdjacentHTML('beforeend', '<p>आप भी अपने नाम से शुभकामना भेजें:</p><input type="text" id="forwardNameInput" placeholder="अपना नाम यहाँ लिखें"><br><button id="forwardBtn">आगे भेजें</button>');
+
+                const forwardNameInput = document.getElementById('forwardNameInput');
+                const forwardBtn = document.getElementById('forwardBtn');
+
+                forwardBtn.addEventListener('click', function() {
+                    const yourName = forwardNameInput.value.trim();
+                     if (yourName === '') {
+                        alert('कृपया अपना नाम दर्ज करें!');
+                        return;
+                    }
+                    const baseURL = window.location.origin + window.location.pathname;
+                    const encodedName = encodeURIComponent(yourName);
+                    const newLink = `${baseURL}?from=${encodedName}`;
+                    showShareOptions(yourName, newLink);
+                    forwardNameInput.style.display = 'none';
+                    this.style.display = 'none'; 
+                    formContainer.querySelector('p:last-of-type').style.display = 'none';
+                });
+
+            } else {
+                generateBtn.addEventListener('click', async function() {
+                    const yourName = nameInput.value.trim();
+                    if (yourName === '') {
+                        alert('कृपया अपना नाम दर्ज करें!');
+                        return;
+                    }
+                    const baseURL = window.location.origin + window.location.pathname;
+                    const encodedName = encodeURIComponent(yourName);
+                    const newLink = `${baseURL}?from=${encodedName}`;
+
+                    if (navigator.share) {
+                        try {
+                            await navigator.share({
+                                title: 'सावन सोमवार की शुभकामनाएँ',
+                                text: `${yourName} ने आपको सावन सोमवार की विशेष शुभकामनाएँ भेजी हैं!`,
+                                url: newLink,
+                            });
+                        } catch (error) {
+                            console.log('शेयरिंग रद्द की गई:', error);
+                            showShareOptions(yourName, newLink);
+                        }
+                    } else {
+                        showShareOptions(yourName, newLink);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
